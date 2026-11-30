@@ -20,10 +20,10 @@ int main()
 	RenderWindow window(vm, "Chaos Game!!", Style::Default);
 	srand(time(0));
 	Font font;
-	font.loadFromFile("/usr/share/fonts/truetype/dejaVuSans.ttf");
-	Text text("Click 3 vertices, then a 4th starting point", font, 24);
+	font.loadFromFile("DejaVuSans.ttf");
+	Text text("Click 3 vertices, then a 4th starting point", font, 32);
 	text.setFillColor(Color::White);
-	text.setPosition(20, 20);
+	text.setPosition(250, 100);
 	vector<Vector2f> vertices;
 	vector<Vector2f> points;
 
