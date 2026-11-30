@@ -21,12 +21,15 @@ int main()
 	srand(time(0));
 	Font font;
 	font.loadFromFile("DejaVuSans.ttf");
-	Text text("Click 3 vertices, then a 4th starting point", font, 32);
+	Text text("Press 3 (Triangle), 4 (Square), or 5 (Pentagon) | R to reset", font, 28);
 	text.setFillColor(Color::White);
 	text.setPosition(250, 100);
 	vector<Vector2f> vertices;
 	vector<Vector2f> points;
-
+	int sides = 3;
+	int lastVertex = -1;
+	vector<Color> pointColors;
+	Color colors[5] = { Color::Green, Color::Cyan, Color::Magenta, Color::Yellow, Color::Red };
 	while (window.isOpen())
 	{
 		/*
@@ -50,7 +53,7 @@ int main()
 			    std::cout << "mouse x: " << event.mouseButton.x << std::endl;
 			    std::cout << "mouse y: " << event.mouseButton.y << std::endl;
 	
-			    if(vertices.size() < 3)
+			    if((int)vertices.size() < sides)
 			    {
 				vertices.push_back(Vector2f(event.mouseButton.x, event.mouseButton.y));
 			    }
@@ -59,9 +62,26 @@ int main()
 				///fourth click
 				///push back to points vector
 					points.push_back(Vector2f(event.mouseButton.x, event.mouseButton.y));
+					pointColors.push_back(Color::White);
 			    }
 			}
 		    }
+			if (event.type == Event::KeyPressed)
+			{
+				if (event.Key.code == Keyboard::Num3)
+					sides = 3;
+				if (event.Key.code == Keyboard::Num4)
+					sides = 4;
+				if (event.Key.code == Keyboard::Num5)
+					sides = 5;
+				if (event.Key.code == Keyboard::Num3 || event.Key.code == Keyboard::Num4 || event.Key.code == Keyboard::Num5 || event.Key.code == Keyboard::R)
+				{
+					vertices.clear();
+					points.clear();
+					pointColors.clear();
+					lastVertex = -1;
+				}
+			}
 		}
 		if (Keyboard::isKeyPressed(Keyboard::Escape))
 		{
@@ -81,9 +101,17 @@ int main()
 		    ///push back the newly generated coord.
 			for (int i = 0; i < 100; i++)
 				{
-					int r = rand() % 3;
-					Vector2f mid((points.back().x + vertices[r].x) / 2.0f, (points.back().y + vertices[r].y) / 2.0f);
+					int r = rand() % sides;
+					if (sides >= 4)
+					{
+						while (r == lastVertex)
+							r = rand() % sides;
+					}
+					lastVertex = r;
+					float ratio = (sides == 5) ? 0.618f : 0.5f;
+					Vector2f mid(points.back().x + (vertices[r].x - points.back().x) * ratio, points.back().y + (vertices[r].y - points.back().y) * ratio);
 					points.push_back(mid);
+					pointColors.push_back(colors[r]);
 				}
 		}
 	
@@ -106,7 +134,7 @@ int main()
 			{
 				RectangleShape pt(Vector2f(2, 2));
 				pt.setPosition(points[i]);
-				pt.setFillColor(Color::Green);
+				pt.setFillColor(pointColors[i]);
 				window.draw(pt);
 			}
 		window.display();
