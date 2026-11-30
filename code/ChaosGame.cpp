@@ -68,13 +68,13 @@ int main()
 		    }
 			if (event.type == Event::KeyPressed)
 			{
-				if (event.Key.code == Keyboard::Num3)
+				if (event.key.code == Keyboard::Num3)
 					sides = 3;
-				if (event.Key.code == Keyboard::Num4)
+				if (event.key.code == Keyboard::Num4)
 					sides = 4;
-				if (event.Key.code == Keyboard::Num5)
+				if (event.key.code == Keyboard::Num5)
 					sides = 5;
-				if (event.Key.code == Keyboard::Num3 || event.Key.code == Keyboard::Num4 || event.Key.code == Keyboard::Num5 || event.Key.code == Keyboard::R)
+				if (event.key.code == Keyboard::Num3 || event.key.code == Keyboard::Num4 || event.key.code == Keyboard::Num5 || event.key.code == Keyboard::R)
 				{
 					vertices.clear();
 					points.clear();
