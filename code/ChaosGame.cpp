@@ -4,6 +4,9 @@
 #include <iostream>
 #include <sstream>
 #include <vector>
+#include <cstdlib>
+#include <ctime>
+
 
 //Make the code easier to type with "using namespace"
 using namespace sf;
@@ -15,7 +18,12 @@ int main()
 	VideoMode vm(1920, 1080);
 	// Create and open a window for the game
 	RenderWindow window(vm, "Chaos Game!!", Style::Default);
-	
+	srand(time(0));
+	Font font;
+	font.loadFromFile("/usr/share/fonts/truetype/dejaVuSans.ttf");
+	Text text("Click 3 vertices, then a 4th starting point", font, 24);
+	text.setFillColor(Color::White);
+	text.setPosition(20, 20);
 	vector<Vector2f> vertices;
 	vector<Vector2f> points;
 
@@ -50,6 +58,7 @@ int main()
 			    {
 				///fourth click
 				///push back to points vector
+					points.push_back(Vector2f(event.mouseButton.x, event.mouseButton.y));
 			    }
 			}
 		    }
@@ -70,6 +79,12 @@ int main()
 		    ///select random vertex
 		    ///calculate midpoint between random vertex and the last point in the vector
 		    ///push back the newly generated coord.
+			for (int i = 0; i < 100; i++)
+				{
+					int r = rand() % 3;
+					Vector2f mid((points.back().x + vertices[r].x) / 2.0f, (points.back().y + vertices[r].y) / 2.0f);
+					points.push_back(mid);
+				}
 		}
 	
 		/*
@@ -86,6 +101,14 @@ int main()
 		    window.draw(rect);
 		}
 		///TODO:  Draw points
+		window.draw(text);
+		for (size_t i = 0; i < points.size(); i++)
+			{
+				RectangleShape pt(Vector2f(2, 2));
+				pt.setPosition(points[i]);
+				pt.setFillColor(Color::Green);
+				window.draw(pt);
+			}
 		window.display();
 	}
 }
